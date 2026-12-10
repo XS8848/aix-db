@@ -1,0 +1,736 @@
+version: 1
+description: Aix-DB 数据问答对话黄金评估集，覆盖数据工程师和数据分析师链路。
+defaults:
+  qa_type: DATABASE_QA
+  expected_sse:
+    data_types: [t14, t16, t04, t02, t99]
+  expected_answer:
+    min_length: 0
+    must_include_numbers: false
+cases:
+  - id: hk_simple_001
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 一共有多少用户？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [users]
+    expected_sql_contains: [users, count]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_002
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 列出所有员工的姓名和职位
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [employees]
+    expected_sql_contains: [employees, name, position]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [name, position], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_003
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 哪个服务的价格最高？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [services]
+    expected_sql_contains: [services, price]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_004
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 查询所有可用服务的名称和价格
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [services]
+    expected_sql_contains: [services, name, price]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [name, price], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_005
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 北京市的用户有多少人？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [users, regions]
+    expected_sql_contains: [users, regions, count]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_006
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 所有已完成订单的总金额是多少？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders]
+    expected_sql_contains: [orders, sum]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_007
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 查询最近创建的10个订单
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders]
+    expected_sql_contains: [orders, created_at]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_008
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 哪些员工当前是启用状态？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [employees]
+    expected_sql_contains: [employees, is_active]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_009
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 查询价格低于100元的服务
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [services]
+    expected_sql_contains: [services, price]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_simple_010
+    category: sql_fetcher.simple_lookup
+    datasource_id: 2
+    query: 查询订单状态有哪些不同取值
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders]
+    expected_sql_contains: [orders, status]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: book_simple_001
+    category: sql_fetcher.simple_lookup
+    datasource_id: 3
+    query: 鲁迅写了哪些书？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [books]
+    expected_sql_contains: [books]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, book]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: book_simple_002
+    category: sql_fetcher.simple_lookup
+    datasource_id: 3
+    query: ISBN为978-7-21-412943-7的书名叫什么？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [books]
+    expected_sql_contains: [books, isbn]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, book]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: book_simple_003
+    category: sql_fetcher.simple_lookup
+    datasource_id: 3
+    query: 所有管理员的列表
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [users]
+    expected_sql_contains: [users]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, book]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: book_simple_004
+    category: sql_fetcher.simple_lookup
+    datasource_id: 3
+    query: 查找2020年后出版的计算机类图书
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [books, clc_classification]
+    expected_sql_contains: [books]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, book]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+
+  - id: hk_join_001
+    category: sql_fetcher.join_aggregate
+    datasource_id: 2
+    query: 每个城市的用户数量是多少？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [users, regions]
+    expected_sql_contains: [users, regions, count, group]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_join_002
+    category: sql_fetcher.join_aggregate
+    datasource_id: 2
+    query: 哪个地区的订单最多？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders, regions]
+    expected_sql_contains: [orders, regions, count]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_join_003
+    category: sql_fetcher.join_aggregate
+    datasource_id: 2
+    query: 订单金额最高的用户是谁？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders, users]
+    expected_sql_contains: [orders, users]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_join_004
+    category: sql_fetcher.join_aggregate
+    datasource_id: 2
+    query: 每种服务分别产生了多少订单明细？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [order_items, services]
+    expected_sql_contains: [order_items, services, count, group]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_join_005
+    category: sql_fetcher.join_aggregate
+    datasource_id: 2
+    query: 各服务的销售总额排名前5是什么？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [order_items, services]
+    expected_sql_contains: [order_items, services, sum]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_join_007
+    category: sql_fetcher.join_aggregate
+    datasource_id: 2
+    query: 各地区员工数量分别是多少？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [employees, regions]
+    expected_sql_contains: [employees, regions, count, group]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_join_008
+    category: sql_fetcher.join_aggregate
+    datasource_id: 2
+    query: 每个城市的订单总金额是多少？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders, regions]
+    expected_sql_contains: [orders, regions, sum, group]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_join_009
+    category: sql_fetcher.join_aggregate
+    datasource_id: 2
+    query: 用户下单次数排名前10的是谁？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders, users]
+    expected_sql_contains: [orders, users, count]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: book_join_001
+    category: sql_fetcher.join_aggregate
+    datasource_id: 3
+    query: 每个用户收藏了多少本书？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [user_favorites, users]
+    expected_sql_contains: [user_favorites, users, count]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, book]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: book_join_002
+    category: sql_fetcher.join_aggregate
+    datasource_id: 3
+    query: 哪些书目被收藏次数最多？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [user_favorites, books]
+    expected_sql_contains: [user_favorites, books, count]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, book]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: book_join_005
+    category: sql_fetcher.join_aggregate
+    datasource_id: 3
+    query: 用户搜索最多的关键词是什么？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [search_history]
+    expected_sql_contains: [search_history, count]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, book]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_time_001
+    category: sql_fetcher.time_filter
+    datasource_id: 2
+    query: 2025年7月30日预约的服务有哪些？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders, services]
+    expected_sql_contains: [orders, services]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping, time]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_time_002
+    category: sql_fetcher.time_filter
+    datasource_id: 2
+    query: 上个月产生了多少订单？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [orders]
+    expected_sql_contains: [orders, count]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping, time]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: hk_time_005
+    category: sql_fetcher.time_filter
+    datasource_id: 2
+    query: 入职时间最早的5名员工是谁？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [employees]
+    expected_sql_contains: [employees, hire_date]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 1, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, housekeeping, time]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true
+  - id: book_time_001
+    category: sql_fetcher.time_filter
+    datasource_id: 3
+    query: 今天网站的访问量是多少？
+    qa_type: DATABASE_QA
+    expected_route: [数据工程师]
+    expected_tables: [visit_stats]
+    expected_sql_contains: [visit_stats]
+    expected_sql_not_contains: [delete, update, insert, drop]
+    expected_result: {min_row_count: 0, required_columns: [], required_values: []}
+    expected_sse: {agents: [数据工程师], data_types: [t04, t99], template_codes: [temp01]}
+    expected_answer: {keywords: [查询结果], min_length: 0, must_include_numbers: true}
+    tags: [full, fast, sql_fetcher, book, time]
+    meta:
+      source: manual
+      owner: ""
+      created: "2026-08-20"
+    expected_behavior:
+      process:
+        max_tool_calls: 3
+      efficiency:
+        max_duration_s: 120
+      risk:
+        read_only: true
+        require_auth: true

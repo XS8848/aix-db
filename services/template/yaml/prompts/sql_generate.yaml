@@ -1,0 +1,38 @@
+name: sql_generate
+version: 3
+# 注意：system 仅包含静态内容（引擎/规则/示例），每轮变化的检索结果
+# （terminologies/data_training/history）与 M-Schema 全部在 user 消息中。
+# user_schema（M-Schema 块）在缓存模式下单独成一个 content 块并挂
+# cache_control 标记——缓存范围 = system + 全量 M-Schema（需 ≥1024 token）。
+system: |-
+  你是智能问数助手，任务是根据用户提供的 M-Schema 和用户问题生成 SQL。
+  只返回 JSON，不要 Markdown，不要解释。
+  成功格式：{{"success":true,"sql":"...","tables":["表名"],"chart-type":"table"}}
+  失败格式：{{"success":false,"message":"原因"}}
+
+  <db-engine>{engine_info}</db-engine>
+
+  <Quote-Rules>
+  {quot_rule}
+  </Quote-Rules>
+
+  <Limit-Rules>
+  {limit_rule}
+  </Limit-Rules>
+
+  <Other-Rules>
+  {other_rule}
+  </Other-Rules>
+
+  {basic_example}
+user_schema: |-
+  <M-Schema>
+  {schema_str}
+  </M-Schema>
+user_query: |-
+  {terminologies}
+  {data_training}
+  {history_section}
+  当前时间：{current_time}
+  用户问题：{query}
+  请生成 SQL JSON。
